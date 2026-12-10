@@ -4,207 +4,137 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ayushi Choudhary</title>
-<meta name="claude:search" content="A personal academic website for an economist, with a featured job market paper, filterable research list with abstracts and citation copy, a teaching timeline, CV and contact on one scrolling page. White layout with a wide illustrated cross-section of a terraced open-pit mine in copper and slate strata. Similar to a faculty homepage or academic portfolio site.">
+<meta name="claude:search" content="A minimal personal academic website for an economist, with Home, Research, Teaching and Contact pages switched from a top navigation bar. White page set entirely in a serif typeface with one classic navy blue accent, a portrait photo placeholder beside the bio, and citation-style paper lists with expandable abstracts. Similar to a classic faculty homepage.">
 <meta name="description" content="Ayushi Choudhary is an economist at Azim Premji University working on corruption, rent-seeking, regulation and natural resource extraction.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
-/* VOICE formal and calm, a modern faculty homepage
-   IDEA a geological section drawn across the top of a working paper
-   PICTURE full-width cross-section of a terraced open pit, quota line splitting legal from illegal extraction
-   COLOUR white ground, slate ink, copper ore accent, quiet strata greys
-   TYPE Newsreader for titles + Inter for text
-   LAYOUT laptop: name and bio across the top, the section drawn full width beneath; phone: name, drawing, bio */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10151c);--ink:light-dark(#18202a,#e7eaef);--mute:light-dark(#566170,#a1aab6);--rule:light-dark(#e1e4e8,#262e39);--cu:light-dark(#b14d1c,#e88a56);--cu2:light-dark(#d9783f,#c46a38);--panel:light-dark(#f5f6f8,#171d26);--s1:light-dark(#ebedf0,#1f2630);--s2:light-dark(#dadee3,#283039);--s3:light-dark(#c6cbd2,#313a46);--s4:light-dark(#aeb5be,#3b4553);--sky1:light-dark(#eef2f6,#151c26);--hill:light-dark(#e3e7ec,#1b222c)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE quiet, formal, a classic economist's homepage
+   IDEA the front matter of a working paper: name, affiliation, a portrait, then the papers as a reference list
+   PICTURE her portrait beside the bio (placeholder until a photo is added)
+   COLOUR white ground, deep slate-blue text, one classic navy accent
+   TYPE Spectral throughout
+   LAYOUT laptop: photo left, bio right; phone: name, photo, bio stacked */
+:root{color-scheme:light;--bg:#ffffff;--ink:#1f2a3a;--mute:#5c6878;--rule:#e4e8ee;--ac:#1c3f73;--ac-soft:#e9eff8;--panel:#f6f8fb}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,h4{font-family:Newsreader,Georgia,serif;font-weight:600;letter-spacing:-.015em;margin:0;text-wrap:balance}
-a{color:var(--cu);text-underline-offset:3px}
-a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--cu);outline-offset:3px;border-radius:4px}
-.wrap{max-width:1160px;margin:0 auto;padding:0 max(5vw,16px)}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;font:500 15px Inter,sans-serif;text-decoration:none;border:1px solid var(--rule);color:var(--ink);background:var(--bg);cursor:pointer;transition:border-color .15s,background .15s}
-.btn:hover{border-color:var(--cu)}
-.btn.primary{background:var(--cu);border-color:var(--cu);color:#fff}
-.btn.primary:hover{background:color-mix(in srgb,var(--cu) 86%,#000)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Spectral,Georgia,"Times New Roman",serif;overflow-x:clip}
+h1,h2,h3{font-weight:600;line-height:1.2;margin:0;text-wrap:balance}
+a{color:var(--ac);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:3px;border-radius:4px}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(5vw,18px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
-.nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;min-height:64px}
-.brand{font-family:Newsreader,Georgia,serif;font-size:21px;font-weight:600;color:var(--ink);text-decoration:none}
-.links{display:flex;flex-wrap:wrap;gap:2px;margin:0 -10px}
-.links a{color:var(--ink);text-decoration:none;font-size:15px;padding:10px 12px;border-radius:8px}
-.links a:hover{background:var(--panel);color:var(--cu)}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);box-shadow:0 1px 6px rgba(0,0,0,.04)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 24px;min-height:68px;padding-block:8px}
+.brand{font-size:25px;font-weight:600;color:var(--ac)}
+.brand:hover{text-decoration:none}
+nav ul{display:flex;flex-wrap:wrap;gap:4px;list-style:none;margin:0 -12px 0 0;padding:0}
+nav a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;font-size:16px;color:var(--ac)}
+nav a:hover{background:var(--ac-soft);text-decoration:none}
+nav a[aria-current=page]{background:var(--ac);color:#fff}
+@media(max-width:520px){nav ul{margin:0 0 0 -14px}}
 </style>
-<nav class="nav" aria-label="Main">
+<header>
   <div class="wrap">
-    <a class="brand" href="#top">Ayushi Choudhary</a>
-    <div class="links">
-      <a href="#research">Research</a>
-      <a href="#teaching">Teaching</a>
-      <a href="#cv">CV</a>
-      <a href="#contact">Contact</a>
-    </div>
-  </div>
-</nav>
-
-<style>
-.hero{padding-top:clamp(36px,6vw,72px)}
-.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:end}
-.hero h1{font-size:clamp(44px,7vw,76px);line-height:1;letter-spacing:-.025em}
-.role{margin:18px 0 0;font-size:17px;color:var(--mute);line-height:1.5}
-.role b{color:var(--ink);font-weight:600}
-.role span{display:block;margin-top:8px}
-.bio p{margin:0 0 14px;max-width:62ch}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.art{margin-top:clamp(28px,4vw,48px);position:relative}
-.pit{display:block;width:100%;height:clamp(200px,30vw,380px)}
-.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--mute);padding:12px 0 0}
-.legend span{display:inline-flex;align-items:center;gap:8px}
-.sw{width:22px;height:12px;border-radius:3px;flex:none}
-.sw.q{height:0;border-top:2px dashed var(--cu);border-radius:0}
-.sw.l{background:color-mix(in srgb,var(--cu2) 22%,var(--bg));border:1px solid var(--cu2)}
-.sw.i{background:repeating-linear-gradient(135deg,var(--cu) 0 2px,transparent 2px 5px);border:1px solid var(--cu)}
-.cap{margin:6px 0 0;font-size:14px;color:var(--mute)}
-@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.hero{display:flex;flex-direction:column}.hero .wrap{display:contents}.hero .intro{order:1;padding:0 max(5vw,16px)}.hero .art{order:2;padding:0 max(5vw,16px)}.hero .bio{order:3;padding:24px max(5vw,16px) 0}}
-</style>
-<header class="hero" id="top">
-  <div class="wrap">
-    <div class="top">
-      <div class="intro">
-        <h1>Ayushi Choudhary</h1>
-        <p class="role"><b>Assistant Professor of Economics</b>, School of Humanities and Social Sciences, Azim Premji University, Bengaluru<span><b>Ph.D. Candidate</b>, Indira Gandhi Institute of Development Research (IGIDR), Mumbai</span></p>
-      </div>
-      <div class="bio">
-        <p>I am an applied microeconomic theorist. My research asks how corruption and rent-seeking shape the design and enforcement of public policy, with a focus on natural resource extraction and the organisation of government.</p>
-        <p>I use imperfect-information games and group contests, and increasingly bring these questions to Indian data. My work is published in the <i>Journal of Environmental Economics and Management</i>. I am completing my PhD at IGIDR under Prof. Rupayan Pal, with my defence expected in January 2027.</p>
-        <div class="chips">
-          <a class="btn primary" href="Ayushi_Choudhary_CV.pdf">Download CV</a>
-          <a class="btn" href="#jmp">Job market paper</a>
-          <a class="btn" href="mailto:ayushi.choudhary@apu.edu.in">Email</a>
-        </div>
-      </div>
-    </div>
-    <figure class="art" style="margin-inline:0;margin-bottom:0">
-      <svg class="pit" viewBox="0 0 1200 360" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Cross-section of a terraced open-pit mine cut through layered strata with copper ore seams. A dashed quota line crosses the pit: material above it is legal extraction, material below it is illegal extraction.">
-        <defs>
-          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--bg)"/><stop offset="1" stop-color="var(--sky1)"/></linearGradient>
-          <linearGradient id="hole" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--bg)"/></linearGradient>
-          <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="var(--cu)" stroke-width="2" opacity=".7"/></pattern>
-          <pattern id="grain" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r="1" fill="var(--ink)" opacity=".08"/><circle cx="10" cy="11" r=".8" fill="var(--ink)" opacity=".06"/></pattern>
-          <clipPath id="pitc"><path id="pitp" d="M280 110 L320 160 L370 160 L405 210 L455 210 L490 260 L540 260 L570 310 L630 310 L660 260 L710 260 L745 210 L795 210 L830 160 L880 160 L920 110 Z"/></clipPath>
-          <g id="truck">
-            <rect x="0" y="0" width="34" height="12" rx="2" fill="var(--ink)"/>
-            <path d="M3 0 L9 -10 L32 -10 L34 0 Z" fill="var(--cu)"/>
-            <path d="M9 -10 L32 -10 L31 -7 L10 -7 Z" fill="#fff" opacity=".25"/>
-            <rect x="34" y="1" width="11" height="11" rx="2" fill="var(--ink)"/>
-            <rect x="37" y="3" width="5" height="4" rx="1" fill="var(--sky1)"/>
-            <circle cx="9" cy="14" r="4" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.4"/>
-            <circle cx="36" cy="14" r="4" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.4"/>
-          </g>
-        </defs>
-        <rect width="1200" height="360" fill="url(#sky)"/>
-        <path d="M0 110 C120 70 220 64 330 88 S520 60 640 82 S880 50 1000 78 S1150 70 1200 66 V110 H0 Z" fill="var(--hill)"/>
-        <path d="M0 110 C160 92 260 98 380 104 S700 92 820 100 S1100 90 1200 96 V110 H0 Z" fill="var(--s1)" opacity=".7"/>
-        <rect y="110" width="1200" height="60" fill="var(--s1)"/>
-        <rect y="170" width="1200" height="70" fill="var(--s2)"/>
-        <rect y="240" width="1200" height="70" fill="var(--s3)"/>
-        <rect y="310" width="1200" height="50" fill="var(--s4)"/>
-        <rect y="110" width="1200" height="250" fill="url(#grain)"/>
-        <path d="M-10 196 C150 182 300 214 470 202 S800 184 960 198 S1140 206 1210 196 L1210 212 C1120 222 1000 212 940 214 S620 222 460 220 S120 204 -10 214 Z" fill="var(--cu2)" opacity=".75"/>
-        <path d="M-10 278 C130 270 290 292 440 284 S760 268 930 280 S1120 288 1210 280 L1210 292 C1100 300 960 296 900 294 S600 300 430 298 S140 286 -10 292 Z" fill="var(--cu)" opacity=".6"/>
-        <path d="M-10 136 C200 128 380 144 560 138 S900 128 1210 136" fill="none" stroke="var(--s3)" stroke-width="1.5" stroke-dasharray="2 6"/>
-        <use href="#pitp" fill="url(#hole)"/>
-        <g clip-path="url(#pitc)">
-          <rect x="260" y="110" width="680" height="125" fill="var(--cu2)" opacity=".16"/>
-          <rect x="260" y="235" width="680" height="80" fill="url(#hatch)"/>
-          <rect x="260" y="235" width="680" height="80" fill="var(--cu)" opacity=".08"/>
-        </g>
-        <path d="M280 110 L320 160 L328 160 L290 110 Z M370 160 L405 210 L413 210 L378 160 Z M455 210 L490 260 L498 260 L463 210 Z M540 260 L570 310 L577 310 L548 260 Z" fill="var(--ink)" opacity=".12"/>
-        <path d="M0 110 H280 L320 160 L370 160 L405 210 L455 210 L490 260 L540 260 L570 310 L630 310 L660 260 L710 260 L745 210 L795 210 L830 160 L880 160 L920 110 H1200" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
-        <line x1="200" y1="235" x2="1000" y2="235" stroke="var(--cu)" stroke-width="2.5" stroke-dasharray="9 7"/>
-        <use href="#truck" transform="translate(408 194)"/>
-        <use href="#truck" transform="translate(705 244) scale(-1 1)"/>
-        <use href="#truck" transform="translate(582 296) scale(.8)"/>
-        <g transform="translate(1000 110)">
-          <ellipse cx="22" cy="1" rx="34" ry="3" fill="var(--ink)" opacity=".12"/>
-          <rect x="0" y="-36" width="44" height="36" fill="var(--ink)"/>
-          <path d="M-6 -36 L22 -58 L50 -36 Z" fill="var(--cu)"/>
-          <path d="M22 -58 L50 -36 L40 -36 L22 -50 Z" fill="#000" opacity=".18"/>
-          <rect x="8" y="-26" width="11" height="10" fill="var(--sky1)"/>
-          <rect x="26" y="-20" width="10" height="20" fill="var(--sky1)"/>
-          <line x1="44" y1="-36" x2="44" y2="-82" stroke="var(--ink)" stroke-width="2"/>
-          <path d="M44 -82 L66 -76 L44 -70 Z" fill="var(--cu)"/>
-        </g>
-        <g fill="var(--ink)" opacity=".55">
-          <path d="M140 110 l8 -30 l8 30 Z"/><path d="M164 110 l6 -22 l6 22 Z"/><path d="M1110 110 l7 -26 l7 26 Z"/><path d="M1132 110 l5 -18 l5 18 Z"/>
-        </g>
-      </svg>
-      <figcaption>
-        <div class="legend"><span><i class="sw q"></i>Extraction quota</span><span><i class="sw l"></i>Legal extraction</span><span><i class="sw i"></i>Illegal extraction</span><span>Inspector's post at right</span></div>
-        <p class="cap">Quota regulation of a resource monopolist, the setting of my job market paper.</p>
-      </figcaption>
-    </figure>
+    <a class="brand" href="#home">Ayushi Choudhary</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#home" data-nav="home">Home</a></li>
+        <li><a href="#research" data-nav="research">Research</a></li>
+        <li><a href="#teaching" data-nav="teaching">Teaching</a></li>
+        <li><a href="#contact" data-nav="contact">Contact</a></li>
+        <li><a href="Ayushi_Choudhary_CV.pdf">CV</a></li>
+      </ul>
+    </nav>
   </div>
 </header>
 
 <style>
-.band{padding:clamp(48px,6vw,88px) 0;border-top:1px solid var(--rule)}
-.hero+.band{margin-top:clamp(40px,5vw,72px)}
-.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 32px;margin-bottom:28px}
-.band h2{font-size:clamp(32px,4vw,46px);line-height:1.05}
-.lede{color:var(--mute);margin:10px 0 0;max-width:62ch}
-.jmp{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0;border:1px solid var(--rule);border-radius:18px;overflow:hidden;background:var(--bg)}
-.jmp .main{padding:clamp(22px,3.4vw,40px)}
-.jmp .find{background:var(--panel);padding:clamp(22px,3.4vw,40px);border-left:1px solid var(--rule)}
-.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--cu);border:1px solid color-mix(in srgb,var(--cu) 55%,transparent);border-radius:99px;padding:2px 11px;margin:0 8px 10px 0}
-.jmp h3{font-size:clamp(26px,3vw,34px);line-height:1.12}
-.jmp h3 a,.paper h4 a{color:var(--ink);text-decoration-color:color-mix(in srgb,var(--cu) 60%,transparent);text-decoration-thickness:1.5px}
-.jmp h3 a:hover,.paper h4 a:hover{color:var(--cu)}
-.meta{font-size:15px;color:var(--mute);margin:10px 0 16px}
-.meta i{color:var(--ink)}
-.abs{margin:0;max-width:72ch;font-size:15.5px}
-.find h4{font-family:Inter,sans-serif;font-size:15px;font-weight:600;letter-spacing:0;margin:0 0 14px}
-.find ol{margin:0;padding:0;list-style:none;counter-reset:f}
-.find li{position:relative;padding:0 0 16px 40px;font-size:15.5px;counter-increment:f}
-.find li:last-child{padding-bottom:0}
-.find li::before{content:counter(f);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--cu);color:#fff;font:600 13px/26px Inter,sans-serif;text-align:center}
-.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-details.cite{margin-top:14px}
-details.cite summary{cursor:pointer;font-size:15px;font-weight:500;color:var(--cu);min-height:44px;display:inline-flex;align-items:center}
-.bib{position:relative;background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:14px 16px;margin-top:6px}
-.bib pre{margin:0;overflow-x:auto;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace}
-.bib .btn{min-height:36px;padding:0 14px;font-size:14px;margin-top:10px}
-@media(max-width:820px){.jmp{grid-template-columns:minmax(0,1fr)}.jmp .find{border-left:0;border-top:1px solid var(--rule)}}
+main{padding:clamp(32px,5vw,56px) 0 clamp(48px,6vw,80px);min-height:70vh}
+.view[hidden]{display:none}
+.home{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(24px,4vw,44px);align-items:start}
+.photo{position:relative;aspect-ratio:3/4;border-radius:4px;overflow:hidden;background:var(--panel);border:1px solid var(--rule);box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--mute);font-size:15px;text-align:center;padding:16px}
+.ph svg{width:46%;height:auto}
+.bio p{margin:0 0 16px;max-width:64ch}
+.bio p:first-child{font-size:19px}
+.quick{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;padding-top:18px;border-top:1px solid var(--rule);font-size:16px}
+.news{margin-top:28px}
+.news h2{font-size:21px;margin-bottom:10px}
+.news ul{margin:0;padding-left:20px}
+.news li{margin-bottom:6px}
+@media(max-width:640px){.home{grid-template-columns:minmax(0,1fr)}.photo{max-width:240px}}
 </style>
-<section class="band" id="research">
+<main>
   <div class="wrap">
-    <div class="head">
-      <div>
-        <h2>Research</h2>
-        <p class="lede">Microeconomic theory, especially industrial organisation and contest theory, applied to environmental and resource, public and development economics.</p>
-      </div>
-    </div>
 
-    <article class="jmp" id="jmp">
-      <div class="main">
-        <span class="tag">Job market paper</span><span class="tag">Published</span>
-        <h3><a href="https://authors.elsevier.com/a/1nP4CLdSVIMRH">Quota Regulation under Corruption: Grand, Petty and the Cut-Money Culture</a></h3>
-        <p class="meta">With Rupayan Pal. <i>Journal of Environmental Economics and Management</i>, 139, 103390, 2026.</p>
-        <p class="abs">This paper examines the implications of different forms of corruption, i.e., grand corruption, petty corruption, and cut-money culture, on the formulation and enforcement of regulatory policies. Focusing on quota regulation in the context of natural resource extraction, it demonstrates the following. In the absence of cut-money culture, petty corruption never occurs in equilibrium, irrespective of whether the policymaker is honest or corrupt. However, when the policymaker is corrupt, the threat of petty corruption leaves no room for grand corruption, unless environmental damage due to extraction is sufficiently discounted, in which case grand corruption occurs. In contrast, the presence of cut-money culture induces corruption, either petty or both grand and petty, in equilibrium. Cut-money culture may reduce the equilibrium quota from the ‘no petty corruption enforcing quota’, however, whenever this occurs, total extraction and environmental damage rise, and welfare declines. Our results have important implications for designing corruption control mechanisms and governing natural resource extraction.</p>
-        <div class="acts">
-          <a class="btn primary" href="https://authors.elsevier.com/a/1nP4CLdSVIMRH">Read the paper</a>
+    <section class="view" id="v-home" data-view="home" aria-label="Home">
+      <div class="home">
+        <div class="photo">
+          <!-- Add a portrait named Ayushi_Choudhary.jpg next to this file and it replaces the placeholder automatically. -->
+          <div class="ph" aria-hidden="true">
+            <svg viewBox="0 0 100 100"><circle cx="50" cy="36" r="20" fill="#cfd8e5"/><path d="M12 100c2-24 18-36 38-36s36 12 38 36z" fill="#cfd8e5"/></svg>
+            <span>Photo coming soon</span>
+          </div>
+          <img src="Ayushi_Choudhary.jpg" alt="A photo of Ayushi Choudhary" onerror="this.remove()">
         </div>
-        <details class="cite">
-          <summary>Cite this paper</summary>
-          <div class="bib">
-<pre id="bibtex">@article{choudhary2026quota,
+        <div class="bio">
+          <p>I am an applied microeconomic theorist working on corruption, rent-seeking, regulation and natural resource extraction.</p>
+          <p>I am an Assistant Professor of Economics in the School of Humanities and Social Sciences at <a href="https://azimpremjiuniversity.edu.in/">Azim Premji University</a>, Bengaluru. I am completing my PhD at the <a href="http://www.igidr.ac.in/">Indira Gandhi Institute of Development Research</a> (IGIDR), Mumbai, under Prof. Rupayan Pal, with my defence expected in January 2027.</p>
+          <p>My research asks how corruption and rent-seeking shape the design and enforcement of public policy. I use imperfect-information games and group contests, and increasingly bring these questions to Indian data. My work is published in the <i>Journal of Environmental Economics and Management</i>.</p>
+          <div class="quick">
+            <a href="#research">Job market paper</a>
+            <a href="Ayushi_Choudhary_CV.pdf">Curriculum vitae (PDF)</a>
+            <a href="mailto:ayushi.choudhary@apu.edu.in">ayushi.choudhary@apu.edu.in</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+<style>
+.page h1{font-size:clamp(30px,4vw,36px);margin-bottom:6px}
+.intro{color:var(--mute);margin:0 0 8px;max-width:66ch}
+.page h2{font-size:22px;margin:36px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.refs{list-style:none;margin:0;padding:0}
+.refs>li{position:relative;padding-left:22px;margin-bottom:20px}
+.refs>li::before{content:"";position:absolute;left:4px;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--ink)}
+.refs .yr{font-weight:600}
+.refs .ti{color:var(--ac)}
+.badge{display:inline-block;font-size:13.5px;font-weight:500;color:var(--ac);background:var(--ac-soft);border-radius:4px;padding:0 8px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+details{margin-top:6px}
+summary{cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:15.5px;color:var(--mute);min-height:32px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";display:inline-grid;place-items:center;width:18px;height:18px;border:1px solid currentColor;border-radius:3px;font-size:14px;line-height:1}
+details[open] summary::before{content:"−"}
+summary:hover{color:var(--ac)}
+.abs{margin:8px 0 4px;padding:14px 18px;background:var(--panel);border-left:3px solid var(--ac);font-size:16px;max-width:72ch}
+.abs pre{margin:0;overflow-x:auto;font:13.5px/1.55 ui-monospace,Menlo,monospace}
+.copy{margin-top:10px;font:500 14px Spectral,serif;color:var(--ac);background:var(--bg);border:1px solid var(--ac);border-radius:999px;padding:4px 14px;cursor:pointer;min-height:34px}
+.note{color:var(--mute);font-size:16px}
+</style>
+    <section class="view page" id="v-research" data-view="research" aria-label="Research" hidden>
+      <h1>Research</h1>
+      <p class="intro">Microeconomic theory, especially industrial organisation and contest theory, applied to environmental and resource, public and development economics.</p>
+
+      <h2>Publications</h2>
+      <ul class="refs">
+        <li>
+          <span class="yr">2026:</span> Choudhary, Ayushi and Rupayan Pal, <a class="ti" href="https://authors.elsevier.com/a/1nP4CLdSVIMRH">“Quota Regulation under Corruption: Grand, Petty and the Cut-Money Culture”</a>, <i>Journal of Environmental Economics and Management</i>, Volume 139, 103390. <span class="badge">Job market paper</span>
+          <details>
+            <summary>Abstract</summary>
+            <p class="abs">This paper examines the implications of different forms of corruption, i.e., grand corruption, petty corruption, and cut-money culture, on the formulation and enforcement of regulatory policies. Focusing on quota regulation in the context of natural resource extraction, it demonstrates the following. In the absence of cut-money culture, petty corruption never occurs in equilibrium, irrespective of whether the policymaker is honest or corrupt. However, when the policymaker is corrupt, the threat of petty corruption leaves no room for grand corruption, unless environmental damage due to extraction is sufficiently discounted, in which case grand corruption occurs. In contrast, the presence of cut-money culture induces corruption, either petty or both grand and petty, in equilibrium. Cut-money culture may reduce the equilibrium quota from the ‘no petty corruption enforcing quota’, however, whenever this occurs, total extraction and environmental damage rise, and welfare declines. Our results have important implications for designing corruption control mechanisms and governing natural resource extraction.</p>
+          </details>
+          <details>
+            <summary>BibTeX</summary>
+            <div class="abs"><pre id="bib">@article{choudhary2026quota,
   title   = {Quota Regulation under Corruption: Grand, Petty
              and the Cut-Money Culture},
   author  = {Choudhary, Ayushi and Pal, Rupayan},
@@ -212,172 +142,95 @@ details.cite summary{cursor:pointer;font-size:15px;font-weight:500;color:var(--c
   volume  = {139},
   pages   = {103390},
   year    = {2026}
-}</pre>
-            <button class="btn" type="button" id="copybib">Copy BibTeX</button>
-          </div>
-        </details>
-      </div>
-      <aside class="find">
-        <h4>Main results</h4>
-        <ol>
-          <li>Without a cut-money culture, petty corruption never arises in equilibrium, whether the policymaker is honest or corrupt.</li>
-          <li>Under a corrupt policymaker, the threat of petty corruption crowds out grand corruption, unless environmental damage is heavily discounted.</li>
-          <li>A cut-money culture brings corruption into equilibrium. Where it lowers the quota, total extraction and damage rise and welfare falls.</li>
-        </ol>
-      </aside>
-    </article>
-  </div>
-</section>
+}</pre><button class="copy" type="button" id="copybib">Copy BibTeX</button></div>
+          </details>
+        </li>
+      </ul>
+
+      <h2>Working Papers</h2>
+      <ul class="refs">
+        <li>
+          <span class="yr">2025:</span> Achuthankutty, Gopakumar, Ayushi Choudhary and Rupayan Pal, <a class="ti" href="https://www.researchgate.net/publication/394351423_Rent-Seeking_and_Reorganisation_of_Administrative_Units">“Rent-Seeking and Reorganisation of Administrative Units”</a>, IGIDR Working Paper WP-2025-019. <span class="badge">Under review</span>
+          <details>
+            <summary>Abstract</summary>
+            <p class="abs">We examine whether rent-seeking incentives explain a central planner’s decision to reorganise administrative units. In a two-stage group contest, risk-neutral administrative units compete for shares of a perfectly divisible public fund, with inter-unit and intra-unit contests occurring in Stages 1 and 2, respectively. We identify the conditions under which the planner prefers reorganisation and analyse its impact on aggregate and stage-wise rent accumulation. We show that total rent accumulation depends on the interplay between changes in fractionalisation, population inequality, and the scale effect from changes in the total population of active units following a reorganisation. While a proliferatory reorganisation (i.e., increasing the number of administrative units), when all administrative units remain active, increases the planner’s rent accumulation, it can overturn the loss in welfare under certain conditions. Furthermore, these results continue to hold in the scenario where some units become inactive, under certain conditions on average population per active administrative unit.</p>
+          </details>
+        </li>
+      </ul>
+
+      <h2>Work in Progress</h2>
+      <ul class="refs">
+        <li>Choudhary, Ayushi and Rupayan Pal, “Quota Regulation under Corruption with Legal and Illegal Markets”.
+          <details><summary>Summary</summary><p class="abs">Extends the quota regulation framework so that law-abiding and non-compliant buyers trade in separate legal and illegal markets, with legal and illegal extraction as imperfect substitutes.</p></details>
+        </li>
+        <li>Choudhary, Ayushi, “Quota Regulation under Corruption with an Unobserved Policymaker Type”.
+          <details><summary>Summary</summary><p class="abs">Relaxes the assumption that the policymaker’s type becomes common knowledge before other agents act.</p></details>
+        </li>
+        <li>Choudhary, Ayushi, Rupayan Pal, Sundaresh R and Vinod Mishra, “Persistent and Transient Energy Inefficiency in Indian Manufacturing”.
+          <details><summary>Summary</summary><p class="abs">Uses stochastic frontier analysis and factory-level data from the Annual Survey of Industries to separate structural from operational sources of energy inefficiency.</p></details>
+        </li>
+        <li>Choudhary, Ayushi, “India’s Land Acquisition Laws and Renewable Energy Deployment”.
+          <details><summary>Summary</summary><p class="abs">Uses synthetic control methods and the staggered adoption of state amendments to the 2013 Land Acquisition Act to estimate their effect on renewable energy deployment.</p></details>
+        </li>
+      </ul>
+    </section>
 
 <style>
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin:clamp(36px,4vw,52px) 0 8px}
-.filters button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
-.filters button:hover{border-color:var(--cu)}
-.filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.grp{display:grid;grid-template-columns:190px minmax(0,1fr);gap:12px 40px;padding:26px 0;border-top:1px solid var(--rule)}
-.grp>h3{font-family:Inter,sans-serif;font-size:15px;font-weight:600;letter-spacing:0;color:var(--cu);padding-top:4px}
-.grp[hidden],.paper[hidden]{display:none}
-.paper{margin:0 0 30px}
-.paper:last-child{margin-bottom:0}
-.paper h4{font-size:22px;line-height:1.25}
-.paper .meta{margin:6px 0 10px}
-.paper .tag{margin-bottom:0;vertical-align:2px}
-.small{color:var(--mute);font-size:15.5px;margin:0;max-width:72ch}
-@media(max-width:760px){.grp{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section aria-label="All papers" style="padding-bottom:clamp(48px,6vw,88px)">
-  <div class="wrap">
-    <div class="filters" role="group" aria-label="Filter papers by theme">
-      <button type="button" data-f="all" aria-pressed="true">All work</button>
-      <button type="button" data-f="corr" aria-pressed="false">Corruption and regulation</button>
-      <button type="button" data-f="cont" aria-pressed="false">Contests and government</button>
-      <button type="button" data-f="ener" aria-pressed="false">Energy and land in India</button>
-    </div>
-
-    <div class="grp">
-      <h3>Working papers</h3>
-      <div>
-        <article class="paper" data-t="cont">
-          <h4><a href="https://www.researchgate.net/publication/394351423_Rent-Seeking_and_Reorganisation_of_Administrative_Units">Rent-Seeking and Reorganisation of Administrative Units</a></h4>
-          <p class="meta"><span class="tag">Under review</span>With Gopakumar Achuthankutty and Rupayan Pal. IGIDR Working Paper WP-2025-019.</p>
-          <p class="abs">We examine whether rent-seeking incentives explain a central planner’s decision to reorganise administrative units. In a two-stage group contest, risk-neutral administrative units compete for shares of a perfectly divisible public fund, with inter-unit and intra-unit contests occurring in Stages 1 and 2, respectively. We identify the conditions under which the planner prefers reorganisation and analyse its impact on aggregate and stage-wise rent accumulation. We show that total rent accumulation depends on the interplay between changes in fractionalisation, population inequality, and the scale effect from changes in the total population of active units following a reorganisation. While a proliferatory reorganisation (i.e., increasing the number of administrative units), when all administrative units remain active, increases the planner’s rent accumulation, it can overturn the loss in welfare under certain conditions. Furthermore, these results continue to hold in the scenario where some units become inactive, under certain conditions on average population per active administrative unit.</p>
-        </article>
-      </div>
-    </div>
-
-    <div class="grp">
-      <h3>Work in progress</h3>
-      <div>
-        <article class="paper" data-t="corr">
-          <h4>Quota Regulation under Corruption with Legal and Illegal Markets</h4>
-          <p class="meta">With Rupayan Pal</p>
-          <p class="small">Extends the quota regulation framework so that law-abiding and non-compliant buyers trade in separate legal and illegal markets, with legal and illegal extraction as imperfect substitutes.</p>
-        </article>
-        <article class="paper" data-t="corr">
-          <h4>Quota Regulation under Corruption with an Unobserved Policymaker Type</h4>
-          <p class="small">Relaxes the assumption that the policymaker’s type becomes common knowledge before other agents act.</p>
-        </article>
-        <article class="paper" data-t="ener">
-          <h4>Persistent and Transient Energy Inefficiency in Indian Manufacturing</h4>
-          <p class="meta">With Rupayan Pal, Sundaresh R and Vinod Mishra</p>
-          <p class="small">Uses stochastic frontier analysis and factory-level data from the Annual Survey of Industries to separate structural from operational sources of energy inefficiency.</p>
-        </article>
-        <article class="paper" data-t="ener">
-          <h4>India’s Land Acquisition Laws and Renewable Energy Deployment</h4>
-          <p class="small">Uses synthetic control methods and the staggered adoption of state amendments to the 2013 Land Acquisition Act to estimate their effect on renewable energy deployment.</p>
-        </article>
-      </div>
-    </div>
-    <p class="small" id="empty" hidden>The job market paper above is the published work in this theme.</p>
-  </div>
-</section>
-
-<style>
-.tgrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
-.courses{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
-.courses li{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:4px 20px;padding:16px 0;border-bottom:1px solid var(--rule)}
-.cwhen{font-size:14px;font-weight:600;color:var(--cu);white-space:nowrap;padding-top:2px}
-.cname{font-weight:500}
-.cwhere{font-size:14px;color:var(--mute)}
-.side{background:var(--panel);border-radius:16px;padding:clamp(22px,3vw,30px)}
-.side h3{font-family:Inter,sans-serif;font-size:15px;font-weight:600;letter-spacing:0;margin:0 0 8px}
-.side p{margin:0 0 20px;font-size:15.5px}
-.side p:last-child{margin:0}
-.pills{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 22px;padding:0;list-style:none}
-.pills li{font-size:14px;padding:4px 11px;border-radius:99px;background:var(--bg);border:1px solid var(--rule)}
-@media(max-width:760px){.tgrid{grid-template-columns:minmax(0,1fr)}}
+.courses{list-style:none;margin:0;padding:0}
+.courses li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:2px 20px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.courses li:first-child{border-top:1px solid var(--rule)}
+.when{color:var(--mute);font-size:16px;white-space:nowrap;padding-top:1px}
+.cn{font-weight:500}
+.cw{color:var(--mute);font-size:16px}
 @media(max-width:480px){.courses li{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="teaching">
-  <div class="wrap">
-    <div class="head">
-      <div>
-        <h2>Teaching</h2>
-        <p class="lede">I teach microeconomics to students from very different backgrounds, pairing rigour with intuition through in-class problem solving, classroom experiments and real-world examples.</p>
-      </div>
-    </div>
-    <div class="tgrid">
+    <section class="view page" id="v-teaching" data-view="teaching" aria-label="Teaching" hidden>
+      <h1>Teaching</h1>
+      <p class="intro">I teach microeconomics to students from very different backgrounds, pairing rigour with intuition through in-class problem solving, classroom experiments and real-world examples.</p>
+
+      <h2>Courses taught</h2>
       <ul class="courses" id="courses"></ul>
-      <aside class="side">
-        <h3>Courses I can teach</h3>
-        <ul class="pills">
-          <li>Principles of Economics</li><li>Microeconomic Theory</li><li>Game Theory</li><li>Industrial Organisation</li><li>Economics of Regulation and Public Policy</li><li>Econometrics</li>
-        </ul>
-        <h3>Student support</h3>
-        <p>Peer-tutoring coordinator for Economics at Azim Premji University, overseeing about 25 tutor–tutee pairs.</p>
-        <h3>Teaching portfolio</h3>
-        <p>Statement, syllabi and student feedback are available on request.</p>
-      </aside>
-    </div>
-  </div>
-</section>
+
+      <h2>Courses I can teach</h2>
+      <p>Principles of Economics, Microeconomic Theory, Game Theory, Industrial Organisation, Economics of Regulation and Public Policy, Econometrics.</p>
+
+      <h2>Student support</h2>
+      <p>Peer-tutoring coordinator for Economics at Azim Premji University, overseeing about 25 tutor–tutee pairs.</p>
+      <p class="note">A teaching statement, syllabi and student feedback are available on request.</p>
+    </section>
 
 <style>
-.cvbox{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:center;background:var(--ink);color:var(--bg);border-radius:20px;padding:clamp(26px,4vw,48px);position:relative;overflow:hidden}
-.cvbox::after{content:"";position:absolute;right:-40px;bottom:-60px;width:260px;height:160px;background:repeating-linear-gradient(0deg,color-mix(in srgb,var(--cu2) 40%,transparent) 0 14px,transparent 14px 30px);border-radius:50%;opacity:.5;pointer-events:none}
-.cvbox h2{color:var(--bg)}
-.cvbox p{margin:10px 0 0;max-width:58ch;opacity:.85}
-.cvbox .btn{position:relative;z-index:1;background:var(--cu);border-color:var(--cu);color:#fff}
-@media(max-width:640px){.cvbox{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band" id="cv">
-  <div class="wrap">
-    <div class="cvbox">
-      <div>
-        <h2>Curriculum vitae</h2>
-        <p>Education, publications, teaching, presentations and references, updated December 2026.</p>
-      </div>
-      <a class="btn" href="Ayushi_Choudhary_CV.pdf">Download CV (PDF)</a>
-    </div>
-  </div>
-</section>
-
-<style>
-.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:28px}
-.cgrid h3{font-family:Inter,sans-serif;font-size:15px;font-weight:600;letter-spacing:0;color:var(--mute);margin:0 0 8px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:8px 40px}
+.cgrid h2{margin-top:28px}
 .cgrid p{margin:0;overflow-wrap:anywhere}
-footer{border-top:1px solid var(--rule);padding:28px 0 44px;font-size:14px;color:var(--mute)}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
-footer a{color:var(--mute)}
 </style>
-<section class="band" id="contact">
-  <div class="wrap">
-    <div class="head">
-      <div>
-        <h2>Contact</h2>
-        <p class="lede">I am happy to hear from students, co-authors and colleagues.</p>
+    <section class="view page" id="v-contact" data-view="contact" aria-label="Contact" hidden>
+      <h1>Contact</h1>
+      <p class="intro">I am happy to hear from students, co-authors and colleagues.</p>
+      <div class="cgrid">
+        <div>
+          <h2>Email</h2>
+          <p><a href="mailto:ayushi.choudhary@apu.edu.in">ayushi.choudhary@apu.edu.in</a><br><a href="mailto:ayushi@igidr.ac.in">ayushi@igidr.ac.in</a><br><a href="mailto:ayushikr@gmail.com">ayushikr@gmail.com</a></p>
+        </div>
+        <div>
+          <h2>Address</h2>
+          <p>School of Humanities and Social Sciences<br>Azim Premji University, Bengaluru</p>
+          <p style="margin-top:12px">Indira Gandhi Institute of Development Research<br>Goregaon (East), Mumbai</p>
+        </div>
       </div>
-    </div>
-    <div class="cgrid">
-      <div><h3>Email</h3><p><a href="mailto:ayushi.choudhary@apu.edu.in">ayushi.choudhary@apu.edu.in</a><br><a href="mailto:ayushi@igidr.ac.in">ayushi@igidr.ac.in</a><br><a href="mailto:ayushikr@gmail.com">ayushikr@gmail.com</a></p></div>
-      <div><h3>Affiliations</h3><p>School of Humanities and Social Sciences<br>Azim Premji University, Bengaluru</p><p style="margin-top:12px">Indira Gandhi Institute of Development Research<br>Goregaon (East), Mumbai</p></div>
-      <div><h3>Elsewhere</h3><p><a href="https://www.researchgate.net/publication/394351423_Rent-Seeking_and_Reorganisation_of_Administrative_Units">ResearchGate</a></p></div>
-    </div>
-  </div>
-</section>
+      <h2>Curriculum vitae</h2>
+      <p><a href="Ayushi_Choudhary_CV.pdf">Download CV (PDF)</a>, updated December 2026.</p>
+    </section>
 
+  </div>
+</main>
+
+<style>
+footer{border-top:1px solid var(--rule);padding:22px 0 36px;font-size:15px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
+</style>
 <footer>
-  <div class="wrap"><span>© 2026 Ayushi Choudhary</span><span>Last updated December 2026 · <a href="#top">Back to top</a></span></div>
+  <div class="wrap"><span>© 2026 Ayushi Choudhary</span><span>Last updated December 2026</span></div>
 </footer>
 
 <script>
@@ -391,30 +244,25 @@ footer a{color:var(--mute)}
   ];
   const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   document.getElementById('courses').innerHTML = courses.map(([d, n, w]) =>
-    `<li><div class="cwhen">${esc(d)}</div><div><div class="cname">${esc(n)}</div><div class="cwhere">${esc(w)}</div></div></li>`).join('');
+    `<li><span class="when">${esc(d)}</span><span><span class="cn">${esc(n)}</span><br><span class="cw">${esc(w)}</span></span></li>`).join('');
 
-  const btns = document.querySelectorAll('.filters button');
-  const papers = document.querySelectorAll('.paper[data-t]');
-  const groups = document.querySelectorAll('.grp');
-  const empty = document.getElementById('empty');
-  const apply = f => {
-    btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === f)));
-    papers.forEach(p => { p.hidden = !(f === 'all' || p.dataset.t === f); });
-    let shown = 0;
-    groups.forEach(g => { const n = g.querySelectorAll('.paper:not([hidden])').length; g.hidden = n === 0; shown += n; });
-    empty.hidden = shown > 0;
+  const views = [...document.querySelectorAll('.view')];
+  const navs = [...document.querySelectorAll('[data-nav]')];
+  const show = () => {
+    const h = location.hash.slice(1);
+    const name = views.some(v => v.dataset.view === h) ? h : 'home';
+    views.forEach(v => { v.hidden = v.dataset.view !== name; });
+    navs.forEach(a => a.dataset.nav === name ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+    window.scrollTo(0, 0);
   };
-  btns.forEach(b => b.addEventListener('click', () => apply(b.dataset.f)));
+  window.addEventListener('hashchange', show);
+  show();
 
-  const copy = document.getElementById('copybib');
-  copy.addEventListener('click', async () => {
-    const txt = document.getElementById('bibtex').textContent;
-    try { await navigator.clipboard.writeText(txt); copy.textContent = 'Copied'; }
-    catch (e) {
-      const r = document.createRange(); r.selectNodeContents(document.getElementById('bibtex'));
-      const s = getSelection(); s.removeAllRanges(); s.addRange(r); copy.textContent = 'Selected, press Ctrl+C';
-    }
-    setTimeout(() => { copy.textContent = 'Copy BibTeX'; }, 2200);
+  const btn = document.getElementById('copybib');
+  btn.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(document.getElementById('bib').textContent); btn.textContent = 'Copied'; }
+    catch (e) { btn.textContent = 'Select the text above to copy'; }
+    setTimeout(() => { btn.textContent = 'Copy BibTeX'; }, 2200);
   });
 }
 </script>
