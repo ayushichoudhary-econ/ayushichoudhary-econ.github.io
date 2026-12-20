@@ -49,6 +49,7 @@ nav a[aria-current=page]{background:var(--ac);color:#fff}
         <li><a href="#home" data-nav="home">Home</a></li>
         <li><a href="#research" data-nav="research">Research</a></li>
         <li><a href="#teaching" data-nav="teaching">Teaching</a></li>
+        <li><a href="#media" data-nav="media">Media</a></li>
         <li><a href="#contact" data-nav="contact">Contact</a></li>
         <li><a href="Ayushi_Choudhary_CV.pdf">CV</a></li>
       </ul>
@@ -79,12 +80,7 @@ main{padding:clamp(32px,5vw,56px) 0 clamp(48px,6vw,80px);min-height:70vh}
     <section class="view" id="v-home" data-view="home" aria-label="Home">
       <div class="home">
         <div class="photo">
-          <!-- Add a portrait named Ayushi_Choudhary.jpg next to this file and it replaces the placeholder automatically. -->
-          <div class="ph" aria-hidden="true">
-            <svg viewBox="0 0 100 100"><circle cx="50" cy="36" r="20" fill="#cfd8e5"/><path d="M12 100c2-24 18-36 38-36s36 12 38 36z" fill="#cfd8e5"/></svg>
-            <span>Photo coming soon</span>
-          </div>
-          <img src="Ayushi_Choudhary.jpg" alt="A photo of Ayushi Choudhary" onerror="this.remove()">
+          <img src="photo_ayushi_choudhary.jpg" alt="Ayushi Choudhary" loading="eager">
         </div>
         <div class="bio">
           <p>I am an applied microeconomic theorist working on corruption, rent-seeking, regulation and natural resource extraction.</p>
@@ -197,6 +193,27 @@ summary:hover{color:var(--ac)}
       <h2>Student support</h2>
       <p>Peer-tutoring coordinator for Economics at Azim Premji University, overseeing about 25 tutor–tutee pairs.</p>
       <p class="note">A teaching statement, syllabi and student feedback are available on request.</p>
+    </section>
+
+<style>
+.media-list{list-style:none;margin:18px 0 0;padding:0}
+.media-list li{padding:18px 0;border-bottom:1px solid var(--rule)}
+.media-list h2{font-size:21px;margin:0 0 5px;padding:0;border:0}
+.media-list p{margin:0 0 8px;max-width:72ch}
+.media-links{display:flex;flex-wrap:wrap;gap:8px 18px}
+</style>
+    <section class="view page" id="v-media" data-view="media" aria-label="Media" hidden>
+      <h1>Media</h1>
+      <ul class="media-list">
+        <li>
+          <h2>Corruption and Mining Regulation in India</h2>
+          <p>Conversation with Shruthi Rajagopalan on my job market paper, <i>Quota Regulation under Corruption: Grand, Petty and the Cut-Money Culture</i>.</p>
+          <div class="media-links">
+            <a href="https://www.mercatus.org/ideasofindia/ayushi-choudhary-corruption-and-mining-regulation-india">Audio and transcript</a>
+            <a href="https://www.youtube.com/watch?v=4UYJ1C-g424">Video</a>
+          </div>
+        </li>
+      </ul>
     </section>
 
 <style>
